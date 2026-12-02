@@ -23,6 +23,16 @@ and install the dependencies
 ```
 pip install -r requirements.txt
 ```
+### VE with WSL
+In Powershell
+```
+wsl.exe
+```
+python3 -m venv ~/aidl-session4
+```
+source ~/aidl-session4/bin/activate
+```
+pip install -r requirements.txt
 
 ## Running the project
 To train the model run:
