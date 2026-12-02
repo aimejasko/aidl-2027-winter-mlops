@@ -18,6 +18,11 @@ def train(dataloader):
     for text, offsets, label in dataloader:
         # START TODO: 
         # TODO complete the training code. The inputs of the model are text and offsets
+        optimizer.zero_grad() # Clears gradients left over from the previous batch. PyTorch accumulates gradients by default.
+        output = model(text, offsets) # Runs a forward pass, producing the model’s predictions for this batch.
+        loss = criterion(output, label) # Measures how far those predictions are from the correct labels
+        loss.backward() # Computes the gradient of the loss with respect to each parameter of the model
+        optimizer.step() # Updates the parameters of the model based on the computed gradients
 
         train_loss += loss.item() * len(output)
         train_acc += (output.argmax(1) == label).sum().item()
@@ -35,7 +40,9 @@ def test(dataloader: DataLoader):
     acc = 0
     # TODO complete the evaluation code. The inputs of the model are text and offsets
     for text, offsets, label in dataloader:
-        ...
+        with torch.no_grad():
+            output = model(text, offsets)
+        loss_val = criterion(output, label)
 
         loss += loss_val.item() * len(output)
         acc += (output.argmax(1) == label).sum().item()
@@ -77,9 +84,9 @@ if __name__ == "__main__":
     # Split train and val datasets
     # TODO split `train_val_dataset` in `train_dataset` and `valid_dataset`. The size of train dataset should be 95%
 
-    train_dataset, valid_dataset = ...
+    train_dataset, valid_dataset = random_split(train_val_dataset, [int(len(train_val_dataset) * 0.95), len(train_val_dataset) - int(len(train_val_dataset) * 0.95)])
     
-    # DataLoader needs an special function to generate the batches. 
+    # DataLoader needs a special function to generate the batches. 
     # Since we will have inputs of varying size, we will concatenate 
     # all the inputs in a single vector and create a vector with the "offsets" between inputs.
     # You can check the `generate_batch` function for more info.
