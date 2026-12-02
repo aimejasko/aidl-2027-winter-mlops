@@ -33,7 +33,8 @@ def _load_model():
     VOCAB_WORD2IDX = checkpoint["vocab_word2idx"]
     # TODO load the model. You can get `embed_dim` and `num_class` from the checkpoint. 
     # TODO Then, load the state dict of the model
-    MODEL = ...
+    MODEL = SentimentAnalysis(len(VOCAB_WORD2IDX), checkpoint["embed_dim"], checkpoint["num_class"])
+    MODEL.load_state_dict(checkpoint["model_state_dict"])
 
     NGRAMS = checkpoint["ngrams"]
 
