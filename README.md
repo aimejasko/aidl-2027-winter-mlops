@@ -2,6 +2,10 @@
 
 Repository with all the code for the MLOps module of aidl-2027-winter-mlops.
 
+## Requirements
+
+pip install -r requirements.txt
+
 ## Sessions
 
 - [Session 1](session-1/README.md): minimal PyTorch project (custom dataset, model and training loop).
