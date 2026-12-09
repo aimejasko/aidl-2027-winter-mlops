@@ -225,3 +225,11 @@ session-4/yelp_review_polarity_csv/test.csv
 session-4/yelp_review_polarity_csv/yelp_review_polarity_csv/readme.txt
 session-4/yelp_review_polarity_csv/yelp_review_polarity_csv/test.csv
 session-4/yelp_review_polarity_csv/yelp_review_polarity_csv/train.csv
+session-5/data/MNIST/raw/t10k-images-idx3-ubyte
+session-5/data/MNIST/raw/t10k-images-idx3-ubyte.gz
+session-5/data/MNIST/raw/t10k-labels-idx1-ubyte
+session-5/data/MNIST/raw/t10k-labels-idx1-ubyte.gz
+session-5/data/MNIST/raw/train-images-idx3-ubyte
+session-5/data/MNIST/raw/train-images-idx3-ubyte.gz
+session-5/data/MNIST/raw/train-labels-idx1-ubyte
+session-5/data/MNIST/raw/train-labels-idx1-ubyte.gz
