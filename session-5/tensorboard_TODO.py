@@ -1,3 +1,28 @@
+"""
+TensorBoard logging integration for model training.
+
+This module provides the TensorboardLogger class, which writes training
+metrics, model graphs, reconstructed images, confusion matrices, parameter
+histograms, and latent embeddings to a TensorBoard SummaryWriter.
+
+Log files are stored in a timestamped directory under the "logs" folder.
+For example: logs/reconstruction-20261209-200150
+
+Classes
+-------
+TensorboardLogger
+    Logs reconstruction and classification experiments to TensorBoard.
+
+Usage
+-----
+Start TensorBoard from project root:
+
+    tensorboard --logdir=logs
+
+Then open the provided URL in your browser to visualize the training metrics
+"""
+
+
 import os
 import torch
 import torch.nn as nn
@@ -12,6 +37,7 @@ from torch.utils.tensorboard import SummaryWriter
 
 
 class TensorboardLogger(Logger):
+    
 
     def __init__(
         self, 
@@ -21,6 +47,7 @@ class TensorboardLogger(Logger):
         logdir = os.path.join("logs", f"{task}-{datetime.now().strftime('%Y%m%d-%H%M%S')}")
 
         # TODO: Initialize Tensorboard Writer with the previous folder 'logdir'
+        self.writer = SummaryWriter(log_dir=logdir)
 
 
     def log_reconstruction_training(
@@ -34,21 +61,24 @@ class TensorboardLogger(Logger):
 
         # TODO: Log train reconstruction loss to tensorboard.
         #  Tip: use "Reconstruction/train_loss" as tag
+        self.writer.add_scalar("Reconstruction/train_loss", train_loss_avg, epoch) # scalar_value: training loss, global_step: epoch
 
 
         # TODO: Log validation reconstruction loss to tensorboard.
         #  Tip: use "Reconstruction/val_loss" as tag
+        self.writer.add_scalar("Reconstruction/val_loss", val_loss_avg, epoch) # scalar_value: validation loss, global_step: epoch
 
 
         # TODO: Log a batch of reconstructed images from the validation set.
         #  Use the reconstruction_grid variable returned above.
-
+        if reconstruction_grid is not None:
+            self.writer.add_image("Reconstruction/Validation Reconstructed Images", reconstruction_grid, epoch) # img_tensor: reconstruction grid, global_step: epoch
 
         # TODO: Log the weights values and grads histograms.
         #  Tip: use f"{name}/value" and f"{name}/grad" as tags
         for name, weight in model.encoder.named_parameters():
-            continue # remove this line when you complete the code
-
+            self.writer.add_histogram(f"{name}/value", weight, epoch) # weight values
+            self.writer.add_histogram(f"{name}/grad", weight.grad, epoch) # weight gradients
 
         pass
 
@@ -64,21 +94,24 @@ class TensorboardLogger(Logger):
         fig: plt.Figure,
     ):
         # TODO: Log confusion matrix figure to tensorboard
+        if fig is not None:
+            self.writer.add_figure("Classification/Confusion Matrix", fig, epoch) # figure: confusion matrix figure, global_step: epoch
 
         # TODO: Log validation loss to tensorboard.
         #  Tip: use "Classification/val_loss" as tag
-
+        self.writer.add_scalar("Classification/val_loss", val_loss_avg, epoch) # scalar_value: validation loss, global_step: epoch
 
         # TODO: Log validation accuracy to tensorboard.
         #  Tip: use "Classification/val_acc" as tag
-
+        self.writer.add_scalar("Classification/val_acc", val_acc_avg, epoch) # scalar_value: validation accuracy, global_step: epoch
 
         # TODO: Log training loss to tensorboard.
         #  Tip: use "Classification/train_loss" as tag
-
+        self.writer.add_scalar("Classification/train_loss", train_loss_avg, epoch) # scalar_value: training loss, global_step: epoch
 
         # TODO: Log training accuracy to tensorboard.
         #  Tip: use "Classification/train_acc" as tag
+        self.writer.add_scalar("Classification/train_acc", train_acc_avg, epoch) # scalar_value: training accuracy, global_step: epoch
 
 
         pass
@@ -96,8 +129,9 @@ class TensorboardLogger(Logger):
         provide an instance of the model and a batch of images, like you'd
         do in a forward pass.
         """
-
-
+        self.writer.add_graph(model, batch) # model: instance of the model, input_to_model: batch of images
+        
+        
 
 
     def log_embeddings(
@@ -118,6 +152,7 @@ class TensorboardLogger(Logger):
         images = torch.cat(list_images)
 
         # TODO: Log latent representations (embeddings) with their corresponding labels (images)
+        self.writer.add_embedding(latent, label_img=images) # mat: latent representations, label_img: corresponding images
 
 
         # Be patient! Projector logs can take a while
