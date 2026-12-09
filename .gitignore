@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+session-4/app/state_dict.pt
+session-4/yelp_review_polarity_csv/readme.txt
+session-4/yelp_review_polarity_csv/train.csv
+session-4/yelp_review_polarity_csv/test.csv
+session-4/yelp_review_polarity_csv/yelp_review_polarity_csv/readme.txt
+session-4/yelp_review_polarity_csv/yelp_review_polarity_csv/test.csv
+session-4/yelp_review_polarity_csv/yelp_review_polarity_csv/train.csv
