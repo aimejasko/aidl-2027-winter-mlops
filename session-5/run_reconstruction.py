@@ -1,3 +1,27 @@
+"""
+Train and evaluate an autoencoder for image reconstruction.
+
+This module runs the reconstruction training loop over multiple epochs.
+It validates the model before training, trains it on image batches, and logs
+training and validation reconstruction losses. During validation, it also
+creates a grid of reconstructed images and sends training information to the
+selected logging framework.
+
+Parameters
+----------
+args : argparse.Namespace
+    Training arguments, including the task name, logging framework,
+    and number of epochs.
+model : torch.nn.Module
+    Autoencoder model to train.
+optimizer : torch.optim.Optimizer
+    Optimizer used to update the model parameters.
+train_loader : torch.utils.data.DataLoader
+    DataLoader providing training image batches.
+val_loader : torch.utils.data.DataLoader
+    DataLoader providing validation image batches.
+"""
+
 import numpy as np
 import torch
 import torch.nn as nn
