@@ -233,3 +233,8 @@ session-5/data/MNIST/raw/train-images-idx3-ubyte
 session-5/data/MNIST/raw/train-images-idx3-ubyte.gz
 session-5/data/MNIST/raw/train-labels-idx1-ubyte
 session-5/data/MNIST/raw/train-labels-idx1-ubyte.gz
+session-5/logs/classification-20261209-200417/events.out.tfevents.1796843057.pc576.10229.0
+session-5/logs/reconstruction-20261209-200025/00000/default/sprite.png
+session-5/logs/reconstruction-20261209-200025/00000/default/tensors.tsv
+session-5/logs/reconstruction-20261209-200025/events.out.tfevents.1796842825.pc576.10000.0
+session-5/logs/reconstruction-20261209-200025/projector_config.pbtxt
