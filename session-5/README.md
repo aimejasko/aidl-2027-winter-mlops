@@ -18,6 +18,16 @@ and install the dependencies
 ```
 pip install -r requirements.txt
 ```
+### VE with WSL
+In Powershell
+```
+wsl.exe
+```
+python3 -m venv ~/aidl-session5
+```
+source ~/aidl-session5/bin/activate
+```
+pip install -r requirements.txt
 
 ### With Python virtual envs
 Create a python environment by running
