@@ -1,3 +1,29 @@
+"""
+Run a classification training loop over multiple epochs.
+
+This function validates the model before training, then trains and validates
+it for each epoch. It logs training and validation losses and accuracies,
+along with a validation confusion matrix, using the selected logging framework.
+
+Parameters
+----------
+args : Namespace
+    Training configuration, including the logger name and number of epochs.
+model : nn.Module
+    PyTorch classification model to train.
+optimizer : torch.optim.Optimizer
+    Optimizer used to update the model parameters.
+train_loader : torch.utils.data.DataLoader
+    DataLoader providing training batches.
+val_loader : torch.utils.data.DataLoader
+    DataLoader providing validation batches.
+
+Raises
+------
+ValueError
+    If args.log_framework is not TensorBoard or Weights & Biases.
+"""
+
 import torch
 import itertools
 
