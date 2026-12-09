@@ -1,3 +1,25 @@
+"""
+Train an autoencoder or classifier on the MNIST dataset.
+
+This module parses command-line arguments, initializes a reproducible training
+environment, downloads and subsets the MNIST dataset, creates the data loaders,
+and selects the requested model and training workflow.
+
+Supported tasks
+---------------
+reconstruction
+    Train an AutoEncoder model using run_reconstruction.
+classification
+    Train a Classifier model using run_classification.
+
+Supported logging frameworks
+----------------------------
+tensorboard
+    Log training metrics and model information with TensorBoard.
+wandb
+    Log training metrics and model information with Weights & Biases.
+"""
+
 import argparse
 import torch
 import numpy as np
