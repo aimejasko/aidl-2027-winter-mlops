@@ -1,0 +1,5 @@
+torc
+Flask
+Werkzeug
+scikit-learn
+pandas
