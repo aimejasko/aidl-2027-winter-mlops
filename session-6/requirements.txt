@@ -1,4 +1,4 @@
-torc
+torch
 Flask
 Werkzeug
 scikit-learn
